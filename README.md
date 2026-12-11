@@ -41,9 +41,10 @@ The full playNano documentation can be found here: <https://derollins.github.io/
 
 ### Processing filters
 
-- **`topostats_filter`** *(with optional dependency)*
+- **`topostats_filter`** *(optional `topostats` extra)*
   A wrapper around the TopoStats filtering pipeline, exposed in a form suitable for
-  use from the playNano CLI and API. Must have [Topostats](https://github.com/AFM-SPM/TopoStats) installed.
+  use from the playNano CLI and API. Needs [TopoStats](https://github.com/AFM-SPM/TopoStats)
+  installed (see [TopoStats versions](#topostats-versions)).
 
 ### Plotting helpers
 
@@ -53,6 +54,8 @@ The full playNano documentation can be found here: <https://derollins.github.io/
 ---
 
 ## Installation
+
+`playnano-plugins` is not on PyPI. Install it from GitHub.
 
 ### Clone the repository from GitHub
 
@@ -73,13 +76,35 @@ or from GitHub:
 pip install git+https://github.com/derollins/playNano-plugins
 ```
 
-With optional TopoStats support:
+### With optional TopoStats support
+
+From a clone:
 
 ```bash
 pip install -e ".[topostats]"
 ```
 
-TopoStats is only required if you use the topostats_filter processing plugin.
+or from GitHub:
+
+```bash
+pip install "playnano-plugins[topostats] @ git+https://github.com/derollins/playNano-plugins"
+```
+
+TopoStats is only required if you use the `topostats_filter` processing plugin. The
+other plugins do not need it.
+
+### TopoStats versions
+
+TopoStats 2.3.2 and later support Python 3.10 and 3.11 only, so pip installs an
+older TopoStats on Python 3.12 and 3.13. `topostats_filter` works with both:
+
+| Python | TopoStats installed by pip | How `topostats_filter` runs |
+| --- | --- | --- |
+| 3.10, 3.11 | latest (2.4.x) | uses the `TopoStats` class (TopoStats ≥ 2.4) |
+| 3.12, 3.13 | 2.2.1 | falls back to the older `Filters(image=...)` call |
+
+Results from different TopoStats versions are not guaranteed to be bit-identical, so
+record the version alongside your processing (`pip show topostats`).
 
 ## Usage
 

@@ -261,6 +261,8 @@ class BoundarySizeModule(AnalysisModule):
         n_skipped = 0
         n_missing = 0
 
+        # Iterate over tracks and frames to compute boundary size metrics
+
         for trk in track_out["tracks"]:
             track_id = int(trk["id"])
             frames = list(trk.get("frames", []))
