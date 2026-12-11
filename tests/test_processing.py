@@ -96,6 +96,17 @@ def test_topostats_filter_importerror_message_if_topostats_missing():
         topostats_filter(frame)
 
 
+def test_topostats_filter_removes_tilt():
+    pytest.importorskip("topostats")
+    y, x = np.mgrid[0:128, 0:128]
+    img = 0.01 * x + 0.02 * y + np.random.default_rng(0).normal(0, 0.1, (128, 128))
+    img[50:70, 50:70] += 2
+    out = topostats_filter(img, on_failure="raise")
+    assert not np.allclose(out, img)
+    slope = np.polyfit(np.arange(128), out[:40].mean(0), 1)[0]
+    assert abs(slope) < 0.005
+
+
 def test_topostats_classes_if_availble():
     frame = np.zeros((10, 10))
     try:
